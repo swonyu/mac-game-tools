@@ -6,13 +6,14 @@ from pathlib import Path
 import sys
 
 
+LOCAL_VERDICTS = {"works": "Tested locally", "broken": "Failed locally"}
+
+
 def bucket(entry, rating, result):
     if entry.get("type", "game") not in ("game", "demo"):
         return "Tools or DLC"
-    if result.get("status") == "works":
-        return "Tested locally"
-    if result.get("status") == "broken":
-        return "Failed locally"
+    if verdict := LOCAL_VERDICTS.get(result.get("status")):
+        return verdict
     if entry.get("platforms", {}).get("mac") is True:
         return "Mac version listed"
     if rating.get("rating") in ("Unplayable", "Does not run", "Broken"):
@@ -37,6 +38,9 @@ def render(catalog, ratings, results):
         rating, result = ratings.get(key, {}), results.get(key, {})
         name = item.get("name") or "Unknown title"
         label = bucket(item, rating, result)
+        # A published rating may describe a different test or renderer.
+        if result.get("status") in LOCAL_VERDICTS:
+            rating = {}
         renderer = result.get("renderer") or rating.get("renderer") or "—"
         note = result.get("note") or rating.get("note") or "—"
         rows.append((label, name, renderer, note))

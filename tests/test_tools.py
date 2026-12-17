@@ -38,6 +38,14 @@ class MacTools(unittest.TestCase):
         self.assertIn("Tools or DLC", text)
         self.assertNotIn("102", text)
 
+    def test_local_verdict_does_not_borrow_rating_details(self):
+        catalog = {"1": {"name": "Practice game"}}
+        ratings = {"1": {"renderer": "dxvk", "note": "Worked with no issues"}}
+        for status, label in (("broken", "Failed locally"), ("works", "Tested locally")):
+            with self.subTest(status=status):
+                report = make_triage.render(catalog, ratings, {"1": {"status": status}})
+                self.assertIn(f"| {label} | Practice game | — | — |", report)
+
     def test_input_escaping(self):
         text = make_triage.cell("Hello\nA|B <small> ![x](image)")
         self.assertNotIn("\n", text)
