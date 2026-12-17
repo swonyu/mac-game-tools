@@ -1,0 +1,12 @@
+*
+!.gitignore
+!README.md
+!/*.sh
+!/data/
+!/data/*.py
+!/example/
+!/example/catalog.json
+!/example/results.json
+!/example/ratings.json
+!/tests/
+!/tests/test_tools.py

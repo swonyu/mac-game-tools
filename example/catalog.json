@@ -1,0 +1,6 @@
+{
+  "101": {"name": "Fictional Orchard Demo", "type": "demo", "platforms": {"mac": true}},
+  "102": {"name": "Sample Canal Race", "type": "game"},
+  "103": {"name": "Example Moon Garden", "type": "game"},
+  "104": {"name": "Sample Garden Editor", "type": "tool"}
+}
