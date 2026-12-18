@@ -55,6 +55,6 @@ python3 data/owned_library.py /path/to/packageinfo.bin --list | python3 data/res
 
 Follow the [sample catalog](example/catalog.json) format. Place `catalog.json` and any optional `ratings.json` and `results.json` files in a separate directory. Use the same app ID string as the key in each file, then pass that directory to `data/make_triage.py`. Keep caches, app IDs, notes, backups and generated reports private.
 
-For games and demos, a local status of `works` or `broken` takes priority. If you only recorded the status, [the table generator](data/make_triage.py#L35-L48) leaves the renderer and note as dashes. That keeps a failed run from picking up a success note from another rating. The [local verdict test](tests/test_tools.py#L41-L47) checks both outcomes. Other item types go under **Tools or DLC**.
+For games and demos, a local status of `works` or `broken` takes priority. If you only recorded the status, [the table generator](data/make_triage.py#L35-L48) leaves the renderer and note as dashes. That keeps a failed run from picking up a success note from another rating. The [local verdict test](tests/test_tools.py#L40-L46) checks both outcomes. Other item types go under **Tools or DLC**.
 
 The utilities include no client, games, account export, game library or compatibility database.
